@@ -9,6 +9,7 @@
 #   ANDROID_KEYSTORE_BASE64    base64 of the upload keystore (.jks)
 #   ANDROID_KEYSTORE_PASSWORD  keystore password (also the key password)
 #   ANDROID_KEY_ALIAS          key alias (wrenched-upload)
+# (The KEYSTONE spellings are accepted too — that's how they were first added.)
 
 name: Android → Play bundle
 
@@ -47,7 +48,7 @@ jobs:
 
       - name: Write upload keystore
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 || secrets.ANDROID_KEYSTONE_BASE64 }}
         run: |
           if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing"; exit 1; fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
@@ -56,7 +57,7 @@ jobs:
         working-directory: android
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || secrets.ANDROID_KEYSTONE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           # Version code must go up with every upload to Play.
