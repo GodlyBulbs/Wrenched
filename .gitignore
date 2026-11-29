@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .early.coverage
+# Signing keys
+*.jks
+*.keystore
