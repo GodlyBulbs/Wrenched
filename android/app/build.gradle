@@ -4,7 +4,7 @@ android {
     namespace "shop.wrenched.app"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "shop.wrenched.app"
+        applicationId "wrenched.shop"   // Google Play package name (locked in Play Console). iOS bundle ID stays shop.wrenched.app.
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // CI passes ANDROID_VERSION_CODE so every upload gets a higher number.

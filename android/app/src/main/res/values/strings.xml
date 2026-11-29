@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Wrenched</string>
     <string name="title_activity_main">Wrenched</string>
-    <string name="package_name">shop.wrenched.app</string>
+    <string name="package_name">wrenched.shop</string>
     <string name="custom_url_scheme">shop.wrenched.app</string>
 </resources>
