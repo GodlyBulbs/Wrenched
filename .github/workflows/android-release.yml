@@ -66,16 +66,23 @@ jobs:
           chmod +x gradlew
           ./gradlew bundleRelease --no-daemon --stacktrace
 
-      - name: Verify bundle is signed
+      - name: Verify bundle (signature + package name) and name it clearly
         run: |
           AAB=android/app/build/outputs/bundle/release/app-release.aab
-          ls -la "$AAB"
           jarsigner -verify "$AAB" | tail -2
+          # The compiled manifest is binary (protobuf), but the package name is
+          # stored as plain text inside it — print it so it's visible in the log.
+          PKG=$(unzip -p "$AAB" base/manifest/AndroidManifest.xml | strings | grep -m1 -oE '^(wrenched\.shop|shop\.wrenched\.app)$' || true)
+          echo "Package name inside bundle: ${PKG:-unknown}"
+          OUT="wrenched-shop-v$((GITHUB_RUN_NUMBER + 10)).aab"
+          cp "$AAB" "$OUT"
+          echo "AAB_FILE=$OUT" >> "$GITHUB_ENV"
+          ls -la "$OUT"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: wrenched-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          name: wrenched-shop-aab
+          path: ${{ env.AAB_FILE }}
           retention-days: 30
 
       - name: Clean up key
