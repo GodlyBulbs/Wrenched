@@ -72,7 +72,7 @@ jobs:
           jarsigner -verify "$AAB" | tail -2
           # The compiled manifest is binary (protobuf), but the package name is
           # stored as plain text inside it — print it so it's visible in the log.
-          PKG=$(unzip -p "$AAB" base/manifest/AndroidManifest.xml | strings | grep -m1 -oE '^(wrenched\.shop|shop\.wrenched\.app)$' || true)
+          PKG=$(unzip -p "$AAB" base/manifest/AndroidManifest.xml | grep -aoE 'wrenched[.]shop|shop[.]wrenched[.]app' | head -1 || true)
           echo "Package name inside bundle: ${PKG:-unknown}"
           OUT="wrenched-shop-v$((GITHUB_RUN_NUMBER + 10)).aab"
           cp "$AAB" "$OUT"
