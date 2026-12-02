@@ -35367,6 +35367,12 @@ function LandingPage(){
         {!Capacitor.isNativePlatform()&&<>
           <span style={{color:"var(--w-2a2a2a)",margin:"0 8px",fontSize:"11px"}}>·</span>
           <a href="/specs/" style={{color:"var(--w-555555)",fontSize:"11px",textDecoration:"none"}}>Car specs by make</a>
+          <span style={{color:"var(--w-2a2a2a)",margin:"0 8px",fontSize:"11px"}}>·</span>
+          <a href="/guides/" style={{color:"var(--w-555555)",fontSize:"11px",textDecoration:"none"}}>DIY guides</a>
+          <span style={{color:"var(--w-2a2a2a)",margin:"0 8px",fontSize:"11px"}}>·</span>
+          <a href="/about/" style={{color:"var(--w-555555)",fontSize:"11px",textDecoration:"none"}}>About</a>
+          <span style={{color:"var(--w-2a2a2a)",margin:"0 8px",fontSize:"11px"}}>·</span>
+          <a href="/contact/" style={{color:"var(--w-555555)",fontSize:"11px",textDecoration:"none"}}>Contact</a>
         </>}
       </div>
     </div>
